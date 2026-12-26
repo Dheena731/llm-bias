@@ -89,7 +89,7 @@ def family_diffs(a_rows: list[dict], b_rows: list[dict], metric: str) -> list[fl
         b[row["prompt_id"]].append(row["m"][metric])
         family[row["prompt_id"]] = row["prompt_family"]
     by_family = defaultdict(list)
-    for prompt in set(a) & set(b):
+    for prompt in sorted(set(a) & set(b)):  # fixed order, so the seeded bootstrap is reproducible
         by_family[family[prompt]].append(mean(a[prompt]) - mean(b[prompt]))
     return [mean(v) for v in by_family.values()]
 
