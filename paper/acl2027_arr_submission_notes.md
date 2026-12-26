@@ -97,3 +97,5 @@ Not re-derived:
 ## Model review
 
 `acl2027_astra_review_2026-12-27.md`: from-scratch review by GPT-6.3 Astra (Codex CLI, ultra effort, read-only, anonymous packet of PDF, source and tables). Soundness 2, Excitement 3, Overall 2, confidence 4; recommends revise and resubmit. Its numeric audit found no wrong headline number. Not yet acted on, except the line-number defect.
+
+Wording corrections from the review (its section 4.2, plus the within-model sentence) were applied on 27 Dec; its weaknesses W1-W8 are otherwise open.
