@@ -30,7 +30,7 @@ Not read: the ARR submission form page and the ACLPUB formatting page. Paper siz
 
 ## State of the PDF
 
-- 12 pages in all. Content ends on page 7; Limitations starts on page 7; Ethics Statement, Acknowledgments and References start on page 8; appendices follow the references.
+- 12 pages in all. Content ends on page 7; Limitations starts on page 7; Ethics Statement starts on page 7 or 8, Acknowledgments and References on page 8; appendices follow the references.
 - `acl.sty` is byte-identical to the current official file. `acl_natbib.bst` was older than the official one and was replaced with it.
 - Build: no undefined references or overfull boxes. One BibTeX warning (`geng2026control` has both volume and number).
 - No author names, affiliations, emails or repository links in the PDF text or metadata. All fonts embedded.
@@ -60,17 +60,17 @@ Not re-derived:
 | Item | Answer | Where / justification |
 |---|---|---|
 | A1 Limitations | Yes | Limitations |
-| A2 Risks | No | Measurement study of formatting in model outputs; no new model, dataset of personal data, or capability is released. Authors may prefer to add one sentence on risks and answer Yes |
+| A2 Risks | Yes | Ethics Statement (Risks) |
 | B1 Cite creators of artifacts | Yes | Sections 2, 3 and 6 (OLMo 2, Tulu 3, hosted models named in Table 1) |
-| B2 Licence or terms | No | The paper does not state the licences of the OLMo 2 checkpoints and preference mixes or the terms of the hosted APIs. Either add them (author to confirm the licences) or keep No with this reason |
-| B3 Use consistent with intended use | No | Not discussed. The preference mixes and checkpoints are public research releases analysed as such; add a sentence if B2 is added |
-| B4 Personal information check | No | Model outputs come from author-written prompts with no personal data. The public preference mixes were only counted for surface features and are not redistributed; no check for personal data in them was made |
+| B2 Licence or terms | Yes | Ethics Statement (Artifacts and terms of use). Licences read from Hugging Face on 26 Dec 2026: checkpoints Apache 2.0, preference mixes ODC-BY 1.0 with partly non-commercial subsets. The licence of the authors' own artifact is not stated: authors to choose one |
+| B3 Use consistent with intended use | Yes | Ethics Statement (Artifacts and terms of use) |
+| B4 Personal information check | Yes | Ethics Statement (Artifacts and terms of use): says no check was made on the public mixes and only aggregate counts are reported |
 | B5 Documentation of artifacts | Yes | Section 3 and Table 1; the artifact contains prompts, outputs and scripts |
 | B6 Statistics | Yes | Table 1 (outputs per collection), Section 3 |
-| C1 Parameters and compute budget | No | Model sizes are given (1B, 7B) but no compute budget. Authors to add GPU or machine hours, or keep No |
+| C1 Parameters and compute budget | Yes | Appendix C. Hours come from output timestamps (about 14 h at 1B, 5 h at 7B); authors to confirm the machine |
 | C2 Experimental setup | Yes | Section 3 (temperature, token budgets, repeats); no hyperparameter search was run |
 | C3 Descriptive statistics | Yes | Section 3 (Inference), Tables 2-5: intervals, exact tests, Holm correction |
-| C4 Packages | No | MLX is named in Limitations without a version. Add versions or keep No |
+| C4 Packages | Yes | Appendix C. The MLX and PyArrow versions were not recorded and the paper says so; add them if known |
 | D1-D5 Human annotators or participants | N/A | None used. The annotation set in the artifact has not been labelled |
 | E1 AI assistants | Yes | Acknowledgments |
 
@@ -90,6 +90,6 @@ Not re-derived:
 3. Preprint status on the form. "We do not intend to release" is binding; "we are considering" is the safe choice.
 4. Artifact: confirm it is anonymised (no names, paths or repository history) and how it is supplied. `artifact/tist2027_external_review/` was not audited here.
 5. The Acknowledgments sentence says the authors recomputed all reported numbers from the artifact. Confirm it is true as worded, and that "code development, critique, and drafting" describes the AI use.
-6. Checklist items A2, B2, B3, C1, C4: add the missing text to the paper (about one page is free) or keep the No answers.
+6. Read the new Ethics Statement paragraphs (Risks; Artifacts and terms of use) and Appendix C, added 26 Dec: confirm the risk wording, the machine used, and supply the MLX and PyArrow versions and a licence for the authors' artifact if wanted.
 7. Whether to carry the four corrected intervals and the 20.6% into the TIST manuscript.
 8. A related ACL-family or concurrent submission by the same authors must be cited as anonymous and listed in the "concurrent submissions" field; confirm there is none overlapping this paper.
