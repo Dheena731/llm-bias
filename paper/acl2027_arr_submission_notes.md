@@ -1,7 +1,7 @@
 # ACL 2027 via ARR: submission notes (prepared 26 Dec 2026)
 
 Paper: `acl2027_presentation_priors.tex` -> `acl2027_presentation_priors.pdf`
-Build: `latexmk -pdf acl2027_presentation_priors.tex` (from `paper/`).
+Build: `tectonic acl2027_presentation_priors.tex` (from `paper/`). Do not build with the local TeX Live 2026 `pdflatex`: its lineno v5.7 prints the review line numbers inside the text columns (found by the Astra review, 27 Dec; the PDF was rebuilt and every page looked at).
 Nothing has been submitted. No account was created and nothing was pushed or emailed.
 
 ## Rules, as read on 26 Dec 2026
@@ -93,3 +93,7 @@ Not re-derived:
 6. Read the new Ethics Statement paragraphs (Risks; Artifacts and terms of use) and Appendix C, added 26 Dec: confirm the risk wording, the machine used, and supply the MLX and PyArrow versions and a licence for the authors' artifact if wanted.
 7. Whether to carry the four corrected intervals and the 20.6% into the TIST manuscript.
 8. A related ACL-family or concurrent submission by the same authors must be cited as anonymous and listed in the "concurrent submissions" field; confirm there is none overlapping this paper.
+
+## Model review
+
+`acl2027_astra_review_2026-12-27.md`: from-scratch review by GPT-6.3 Astra (Codex CLI, ultra effort, read-only, anonymous packet of PDF, source and tables). Soundness 2, Excitement 3, Overall 2, confidence 4; recommends revise and resubmit. Its numeric audit found no wrong headline number. Not yet acted on, except the line-number defect.
