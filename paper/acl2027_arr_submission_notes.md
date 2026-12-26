@@ -30,7 +30,7 @@ Not read: the ARR submission form page and the ACLPUB formatting page. Paper siz
 
 ## State of the PDF
 
-- 12 pages in all. Content ends on page 7; Limitations starts on page 7; Ethics Statement starts on page 7 or 8, Acknowledgments and References on page 8; appendices follow the references.
+- 12 pages in all. Content ends on page 7; Limitations starts on page 7; Ethics Statement, Acknowledgments and References start on page 8; appendices follow the references.
 - `acl.sty` is byte-identical to the current official file. `acl_natbib.bst` was older than the official one and was replaced with it.
 - Build: no undefined references or overfull boxes. One BibTeX warning (`geng2026control` has both volume and number).
 - No author names, affiliations, emails or repository links in the PDF text or metadata. All fonts embedded.
