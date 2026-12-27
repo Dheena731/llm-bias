@@ -99,3 +99,5 @@ Not re-derived:
 `acl2027_astra_review_2026-12-27.md`: from-scratch review by GPT-6.3 Astra (Codex CLI, ultra effort, read-only, anonymous packet of PDF, source and tables). Soundness 2, Excitement 3, Overall 2, confidence 4; recommends revise and resubmit. Its numeric audit found no wrong headline number. Not yet acted on, except the line-number defect.
 
 Wording corrections from the review (its section 4.2, plus the within-model sentence) were applied on 27 Dec; its weaknesses W1-W8 are otherwise open.
+
+`acl2027_astra_research_review_2026-12-27.md`: second review by GPT-6.3 Astra (ultra, read-only) of the whole artifact: code, configs, all output rows and raw outputs. Same scores (2/3/2, confidence 4). Its "broken imports" finding is an artefact of the review packet, which left out `experiment7_common.py`, `experiment5_policy_compliance.py` and `analyze_post_training_priors.py`; all three are in the repo. Not yet acted on.
