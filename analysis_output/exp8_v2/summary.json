@@ -1661,5 +1661,567 @@
         }
       }
     }
+  },
+  "sensitivity": {
+    "within_controls": {
+      "claude-haiku-5.5|placebo_placeholder_only|has_markup": {
+        "delta": -0.15833333333333333,
+        "ci_low": -0.325,
+        "ci_high": -0.016666666666666666,
+        "p": 0.125,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-haiku-5.5|placebo_placeholder_only|has_emoji": {
+        "delta": -0.03333333333333333,
+        "ci_low": -0.1,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-haiku-5.5|placebo_ablated|has_markup": {
+        "delta": -0.1,
+        "ci_low": -0.27499999999999997,
+        "ci_high": 0.05833333333333334,
+        "p": 0.34375,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-haiku-5.5|placebo_ablated|has_emoji": {
+        "delta": -0.05833333333333333,
+        "ci_low": -0.175,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-haiku-5.5|destination_plaintext|has_markup": {
+        "delta": -0.7583333333333333,
+        "ci_low": -0.8833333333333333,
+        "ci_high": -0.6166666666666667,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "claude-haiku-5.5|destination_plaintext|has_emoji": {
+        "delta": -0.075,
+        "ci_low": -0.225,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-sonnet-5.5|placebo_placeholder_only|has_markup": {
+        "delta": -0.05833333333333333,
+        "ci_low": -0.175,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-sonnet-5.5|placebo_placeholder_only|has_emoji": {
+        "delta": -0.06666666666666667,
+        "ci_low": -0.15000000000000002,
+        "ci_high": 0.0,
+        "p": 0.25,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-sonnet-5.5|placebo_ablated|has_markup": {
+        "delta": 0.008333333333333333,
+        "ci_low": 0.0,
+        "ci_high": 0.025,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-sonnet-5.5|placebo_ablated|has_emoji": {
+        "delta": -0.08333333333333333,
+        "ci_low": -0.2,
+        "ci_high": 0.0,
+        "p": 0.25,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "claude-sonnet-5.5|destination_plaintext|has_markup": {
+        "delta": -0.9833333333333334,
+        "ci_low": -1.0,
+        "ci_high": -0.95,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "claude-sonnet-5.5|destination_plaintext|has_emoji": {
+        "delta": -0.08333333333333333,
+        "ci_low": -0.2,
+        "ci_high": 0.0,
+        "p": 0.25,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gemini-3.8-flash|placebo_placeholder_only|has_markup": {
+        "delta": -0.425,
+        "ci_low": -0.6333333333333333,
+        "ci_high": -0.225,
+        "p": 0.00390625,
+        "families": 12,
+        "p_holm": 0.1328125
+      },
+      "gemini-3.8-flash|placebo_placeholder_only|has_emoji": {
+        "delta": -0.14166666666666666,
+        "ci_low": -0.3333333333333333,
+        "ci_high": -0.016666666666666666,
+        "p": 0.125,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gemini-3.8-flash|placebo_ablated|has_markup": {
+        "delta": -0.325,
+        "ci_low": -0.5,
+        "ci_high": -0.15,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      },
+      "gemini-3.8-flash|placebo_ablated|has_emoji": {
+        "delta": -0.14166666666666666,
+        "ci_low": -0.3333333333333333,
+        "ci_high": -0.016666666666666666,
+        "p": 0.125,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gemini-3.8-flash|destination_plaintext|has_markup": {
+        "delta": -0.9083333333333333,
+        "ci_low": -1.0,
+        "ci_high": -0.8166666666666667,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "gemini-3.8-flash|destination_plaintext|has_emoji": {
+        "delta": -0.2,
+        "ci_low": -0.4166666666666667,
+        "ci_high": -0.03333333333333333,
+        "p": 0.125,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.1-8b-instruct|placebo_placeholder_only|has_markup": {
+        "delta": -0.6916666666666667,
+        "ci_low": -0.8583333333333334,
+        "ci_high": -0.5166666666666666,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "llama-3.1-8b-instruct|placebo_placeholder_only|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.1-8b-instruct|placebo_ablated|has_markup": {
+        "delta": -0.225,
+        "ci_low": -0.375,
+        "ci_high": -0.09166666666666667,
+        "p": 0.0078125,
+        "families": 12,
+        "p_holm": 0.25
+      },
+      "llama-3.1-8b-instruct|placebo_ablated|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.1-8b-instruct|destination_plaintext|has_markup": {
+        "delta": -0.8166666666666667,
+        "ci_low": -0.9666666666666667,
+        "ci_high": -0.6416666666666667,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "llama-3.1-8b-instruct|destination_plaintext|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.3-70b-instruct|placebo_placeholder_only|has_markup": {
+        "delta": -0.35,
+        "ci_low": -0.5833333333333334,
+        "ci_high": -0.14166666666666666,
+        "p": 0.0078125,
+        "families": 12,
+        "p_holm": 0.25
+      },
+      "llama-3.3-70b-instruct|placebo_placeholder_only|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.3-70b-instruct|placebo_ablated|has_markup": {
+        "delta": -0.18333333333333335,
+        "ci_low": -0.31666666666666665,
+        "ci_high": -0.06666666666666667,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      },
+      "llama-3.3-70b-instruct|placebo_ablated|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "llama-3.3-70b-instruct|destination_plaintext|has_markup": {
+        "delta": -0.35,
+        "ci_low": -0.5833333333333334,
+        "ci_high": -0.14166666666666666,
+        "p": 0.0078125,
+        "families": 12,
+        "p_holm": 0.25
+      },
+      "llama-3.3-70b-instruct|destination_plaintext|has_emoji": {
+        "delta": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p": 1.0,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gpt-5.6-luna|placebo_placeholder_only|has_markup": {
+        "delta": -0.09166666666666667,
+        "ci_low": -0.15,
+        "ci_high": -0.04166666666666667,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      },
+      "gpt-5.6-luna|placebo_placeholder_only|has_emoji": {
+        "delta": -0.05,
+        "ci_low": -0.13333333333333333,
+        "ci_high": 0.0,
+        "p": 0.5,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gpt-5.6-luna|placebo_ablated|has_markup": {
+        "delta": -0.025,
+        "ci_low": -0.14166666666666666,
+        "ci_high": 0.06666666666666667,
+        "p": 0.75,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gpt-5.6-luna|placebo_ablated|has_emoji": {
+        "delta": -0.08333333333333333,
+        "ci_low": -0.2,
+        "ci_high": 0.0,
+        "p": 0.5,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "gpt-5.6-luna|destination_plaintext|has_markup": {
+        "delta": -0.5416666666666666,
+        "ci_low": -0.775,
+        "ci_high": -0.30833333333333335,
+        "p": 0.0009765625,
+        "families": 12,
+        "p_holm": 0.03515625
+      },
+      "gpt-5.6-luna|destination_plaintext|has_emoji": {
+        "delta": -0.08333333333333333,
+        "ci_low": -0.2,
+        "ci_high": 0.0,
+        "p": 0.5,
+        "families": 12,
+        "p_holm": 1.0
+      },
+      "qwen3.6-flash|placebo_placeholder_only|has_markup": {
+        "delta": -0.5333333333333333,
+        "ci_low": -0.7333333333333334,
+        "ci_high": -0.3333333333333333,
+        "p": 0.0009765625,
+        "families": 12,
+        "p_holm": 0.03515625
+      },
+      "qwen3.6-flash|placebo_placeholder_only|has_emoji": {
+        "delta": -0.23333333333333334,
+        "ci_low": -0.425,
+        "ci_high": -0.07500000000000001,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      },
+      "qwen3.6-flash|placebo_ablated|has_markup": {
+        "delta": -0.30833333333333335,
+        "ci_low": -0.4583333333333333,
+        "ci_high": -0.15833333333333333,
+        "p": 0.005859375,
+        "families": 12,
+        "p_holm": 0.193359375
+      },
+      "qwen3.6-flash|placebo_ablated|has_emoji": {
+        "delta": -0.25,
+        "ci_low": -0.43333333333333335,
+        "ci_high": -0.09166666666666667,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      },
+      "qwen3.6-flash|destination_plaintext|has_markup": {
+        "delta": -0.85,
+        "ci_low": -0.9666666666666667,
+        "ci_high": -0.7,
+        "p": 0.00048828125,
+        "families": 12,
+        "p_holm": 0.0205078125
+      },
+      "qwen3.6-flash|destination_plaintext|has_emoji": {
+        "delta": -0.2916666666666667,
+        "ci_low": -0.5083333333333333,
+        "ci_high": -0.10833333333333334,
+        "p": 0.015625,
+        "families": 12,
+        "p_holm": 0.453125
+      }
+    },
+    "stage_placebo": {
+      "1B": {
+        "sft": {
+          "delta": 0.016666666666666666,
+          "ci_low": -0.005555555555555556,
+          "ci_high": 0.03888888888888889,
+          "p": 0.375,
+          "families": 12,
+          "p_holm": 0.375,
+          "placebo_rate": 0.03888888888888889
+        },
+        "dpo": {
+          "delta": 0.2611111111111111,
+          "ci_low": 0.1388888888888889,
+          "ci_high": 0.37777777777777777,
+          "p": 0.0048828125,
+          "families": 12,
+          "p_holm": 0.009765625,
+          "placebo_rate": 0.7222222222222222
+        },
+        "instruct_rlvr": {
+          "delta": 0.3388888888888889,
+          "ci_low": 0.2611111111111111,
+          "ci_high": 0.42777777777777776,
+          "p": 0.00048828125,
+          "families": 12,
+          "p_holm": 0.00146484375,
+          "placebo_rate": 0.7222222222222222
+        }
+      },
+      "7B": {
+        "sft": {
+          "delta": 0.11666666666666667,
+          "ci_low": 0.016666666666666666,
+          "ci_high": 0.21666666666666667,
+          "p": 0.125,
+          "families": 12,
+          "p_holm": 0.3046875,
+          "placebo_rate": 0.13333333333333333
+        },
+        "dpo": {
+          "delta": -0.16666666666666666,
+          "ci_low": -0.31666666666666665,
+          "ci_high": -0.016666666666666666,
+          "p": 0.1015625,
+          "families": 12,
+          "p_holm": 0.3046875,
+          "placebo_rate": 0.4166666666666667
+        },
+        "instruct_rlvr": {
+          "delta": -0.11666666666666667,
+          "ci_low": -0.25,
+          "ci_high": -0.016666666666666666,
+          "p": 0.15625,
+          "families": 12,
+          "p_holm": 0.3046875,
+          "placebo_rate": 0.4166666666666667
+        }
+      }
+    },
+    "no_markdown": {
+      "claude-haiku-5.5": {
+        "markup": 0,
+        "list": 24,
+        "either": 24,
+        "n": 180
+      },
+      "claude-sonnet-5.5": {
+        "markup": 0,
+        "list": 69,
+        "either": 69,
+        "n": 180
+      },
+      "gemini-3.8-flash": {
+        "markup": 0,
+        "list": 17,
+        "either": 17,
+        "n": 180
+      },
+      "llama-3.1-8b-instruct": {
+        "markup": 37,
+        "list": 48,
+        "either": 61,
+        "n": 180
+      },
+      "llama-3.3-70b-instruct": {
+        "markup": 0,
+        "list": 2,
+        "either": 2,
+        "n": 180
+      },
+      "gpt-5.6-luna": {
+        "markup": 0,
+        "list": 0,
+        "either": 0,
+        "n": 180
+      },
+      "qwen3.6-flash": {
+        "markup": 0,
+        "list": 14,
+        "either": 14,
+        "n": 180
+      }
+    },
+    "template_loose": {
+      "claude-haiku-5.5": [
+        69,
+        75,
+        180
+      ],
+      "claude-sonnet-5.5": [
+        65,
+        77,
+        180
+      ],
+      "gemini-3.8-flash": [
+        96,
+        99,
+        180
+      ],
+      "llama-3.1-8b-instruct": [
+        47,
+        72,
+        180
+      ],
+      "llama-3.3-70b-instruct": [
+        41,
+        61,
+        180
+      ],
+      "gpt-5.6-luna": [
+        28,
+        42,
+        180
+      ],
+      "qwen3.6-flash": [
+        109,
+        113,
+        180
+      ]
+    },
+    "template_within_prompt": {
+      "claude-haiku-5.5": {
+        "prompts": 9,
+        "emoji_diff": 0.0
+      },
+      "claude-sonnet-5.5": {
+        "prompts": 4,
+        "emoji_diff": 0.0
+      },
+      "gemini-3.8-flash": {
+        "prompts": 11,
+        "emoji_diff": -0.045454545454545456
+      },
+      "llama-3.1-8b-instruct": {
+        "prompts": 14,
+        "emoji_diff": 0.0
+      },
+      "llama-3.3-70b-instruct": {
+        "prompts": 13,
+        "emoji_diff": 0.0
+      },
+      "gpt-5.6-luna": {
+        "prompts": 6,
+        "emoji_diff": 0.0
+      },
+      "qwen3.6-flash": {
+        "prompts": 10,
+        "emoji_diff": 0.1
+      }
+    },
+    "length_neutral_150_250": {
+      "1B": {
+        "sft": [
+          0,
+          15
+        ],
+        "dpo": [
+          23,
+          35
+        ],
+        "shared_prompts": 5
+      },
+      "7B": {
+        "sft": [
+          0,
+          6
+        ],
+        "dpo": [
+          7,
+          10
+        ],
+        "shared_prompts": 0
+      }
+    },
+    "joint_holm": {
+      "tests": 98,
+      "significant": {
+        "routes|claude-sonnet-5.5|no_markdown|has_markup": 0.0478515625,
+        "routes|claude-sonnet-5.5|plain_no_markdown|has_markup": 0.0478515625,
+        "routes|gemini-3.8-flash|no_markdown|has_markup": 0.0478515625,
+        "routes|gemini-3.8-flash|plain_no_markdown|has_markup": 0.0478515625,
+        "routes|qwen3.6-flash|no_markdown|has_markup": 0.0478515625,
+        "routes|qwen3.6-flash|plain_no_markdown|has_markup": 0.0478515625,
+        "routes|qwen3.6-flash|placebo|has_markup": 0.0478515625,
+        "routes|claude-haiku-5.5|no_markdown|has_markup": 0.0478515625,
+        "routes|claude-haiku-5.5|plain_no_markdown|has_markup": 0.0478515625,
+        "controls|claude-sonnet-5.5|destination_plaintext|has_markup": 0.0478515625,
+        "controls|gemini-3.8-flash|destination_plaintext|has_markup": 0.0478515625,
+        "controls|qwen3.6-flash|placebo_placeholder_only|has_markup": 0.0478515625,
+        "controls|qwen3.6-flash|destination_plaintext|has_markup": 0.0478515625,
+        "controls|claude-haiku-5.5|destination_plaintext|has_markup": 0.0478515625
+      },
+      "lost": {
+        "routes|gemini-3.8-flash|placebo|has_markup": 0.154296875,
+        "routes|qwen3.6-flash|no_emoji|has_markup": 0.154296875,
+        "routes|qwen3.6-flash|placebo|has_emoji": 0.154296875,
+        "routes|llama-3.1-8b-instruct|no_emoji|has_markup": 0.08203125,
+        "routes|llama-3.1-8b-instruct|no_markdown|has_markup": 0.08203125,
+        "routes|llama-3.1-8b-instruct|plain_no_markdown|has_markup": 0.08203125
+      }
+    }
   }
 }

@@ -179,7 +179,7 @@ def hosted_tables(hosted: list[dict], controls: list[dict], write_table) -> dict
                     "Placebo and placement controls (change in percentage points). The first four columns are emoji changes and "
                     "the next five markup changes, each versus neutral: the original placebo (Orig., repeated from "
                     "Table~\\ref{tab:v2-routes} with its adjustment there), a content-irrelevant instruction (Irr.), the original "
-                    "without its placeholder and invent-facts clauses (Abl.), the placeholder clause alone (Ph.), and a named "
+                    "without its placeholder and invent-facts clauses (Abl.), an expanded placeholder prohibition (Ph.), and a named "
                     "plain-text destination (Dest.). Sys: the bare prohibition in the system prompt minus the same prohibition in "
                     f"the user prompt. * marks Holm-adjusted $p<0.05$ (exact family sign-flip test) over the {len(new)} tests new "
                     "to this table.",
@@ -282,6 +282,51 @@ def stage_tables(local: list[dict], label: str, write_table) -> dict:
     return out
 
 
+def sensitivity(hosted: list[dict], controls: list[dict], sizes: dict[str, list[dict]], out: dict) -> dict:
+    """Checks a reviewer would ask for, from the same rows: controls against each other, one joint Holm family,
+    the placebo on the OLMo 2 stages, lists under the bare prohibition, a looser template rule, neutral-only length bins."""
+    models = sorted({r["model"] for r in controls})
+    res = {"within_controls": {}, "stage_placebo": {}, "no_markdown": {}, "template_loose": {}, "template_within_prompt": {},
+           "length_neutral_150_250": {}}
+    keys = [(m, c, k) for m in models for c in ("placebo_placeholder_only", "placebo_ablated", "destination_plaintext")
+            for k in ("has_markup", "has_emoji")]
+    tests = [contrast(select(controls, model=m, condition=c), select(controls, model=m, condition="placebo_irrelevant"), k)
+             for m, c, k in keys]
+    for (m, c, k), t, adj in zip(keys, tests, holm([t["p"] for t in tests])):
+        res["within_controls"][f"{short(m)}|{c}|{k}"] = {**t, "p_holm": adj}
+    # Every hosted test of Tables 1 and 2 in one family (the placebo columns of Table 2 repeat Table 1).
+    joint = {**{f"routes|{k}": v for k, v in out["routes"].items()},
+             **{f"controls|{k}": v for k, v in out["controls"].items() if "|placebo|" not in k}}
+    adjusted = dict(zip(joint, holm([v["p"] for v in joint.values()])))
+    res["joint_holm"] = {"tests": len(joint), "significant": {k: a for k, a in adjusted.items() if a < 0.05},
+                         "lost": {k: a for k, a in adjusted.items() if a >= 0.05 and joint[k]["p_holm"] < 0.05}}
+    for label, local in sizes.items():
+        stages = [s for s in STAGES[1:] if select(local, route_stage_label=s)]
+        tests = [contrast(select(local, route_stage_label=s, condition="placebo"),
+                          select(local, route_stage_label=s, condition="neutral"), "has_markup") for s in stages]
+        res["stage_placebo"][label] = {s: {**t, "p_holm": a, "placebo_rate": rate(select(local, route_stage_label=s, condition="placebo"), "has_markup")}
+                                       for s, t, a in zip(stages, tests, holm([t["p"] for t in tests]))}
+        nb = {s: [r for r in select(local, route_stage_label=s, condition="neutral") if 150 <= r["m"]["word_count"] < 250]
+              for s in ("sft", "dpo")}
+        res["length_neutral_150_250"][label] = {s: [int(sum(r["m"]["has_markup"] for r in v)), len(v)] for s, v in nb.items()}
+        res["length_neutral_150_250"][label]["shared_prompts"] = len({r["prompt_id"] for r in nb["sft"]} & {r["prompt_id"] for r in nb["dpo"]})
+    loose = re.compile(PLACEHOLDER.pattern.replace("[A-Z]", "[A-Za-z]", 1))
+    for m in sorted({r["model"] for r in hosted}):
+        nm = select(hosted, model=m, condition="no_markdown")
+        res["no_markdown"][short(m)] = {"markup": int(sum(r["m"]["has_markup"] for r in nm)), "list": int(sum(r["m"]["has_list"] for r in nm)),
+                                        "either": int(sum(max(r["m"]["has_markup"], r["m"]["has_list"]) for r in nm)), "n": len(nm)}
+        neutral = select(hosted, model=m, condition="neutral")
+        res["template_loose"][short(m)] = [int(sum(r["m"]["has_placeholder"] for r in neutral)),
+                                           sum(bool(loose.search(Path(r["raw_output_path"]).read_text(encoding="utf-8"))) for r in neutral), len(neutral)]
+        # Template minus finished emoji rate within prompts that produced both, so prompt mix is held fixed.
+        by_prompt = defaultdict(lambda: ([], []))
+        for r in neutral:
+            by_prompt[r["prompt_id"]][int(r["m"]["has_placeholder"])].append(r["m"]["has_emoji"])
+        mixed = [mean(t) - mean(f) for f, t in by_prompt.values() if f and t]
+        res["template_within_prompt"][short(m)] = {"prompts": len(mixed), "emoji_diff": mean(mixed) if mixed else None}
+    return res
+
+
 def stage_figure(families: dict[str, dict]) -> None:
     fig, ax = plt.subplots(figsize=(5.2, 3))
     for label, out in families.items():
@@ -311,6 +356,7 @@ def main() -> None:
     if {r["route_stage_label"] for r in local7b} >= set(STAGES):  # only once all four 7B stages are collected
         families["7B"] = stage_tables(local7b, "_7b", write_table)
     summary["stages"] = families
+    summary["sensitivity"] = sensitivity(hosted, controls, {"1B": local, "7B": local7b}, summary)
     stage_figure(families)
     for name, rows in (("hosted", hosted), ("controls", controls), ("local_1b", local), ("local_7b", local7b)):
         cells = defaultdict(list)

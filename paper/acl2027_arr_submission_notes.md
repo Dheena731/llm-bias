@@ -101,3 +101,10 @@ Not re-derived:
 Wording corrections from the review (its section 4.2, plus the within-model sentence) were applied on 27 Dec; its weaknesses W1-W8 are otherwise open.
 
 `acl2027_astra_research_review_2026-12-27.md`: second review by GPT-6.3 Astra (ultra, read-only) of the whole artifact: code, configs, all output rows and raw outputs. Same scores (2/3/2, confidence 4). Its "broken imports" finding is an artefact of the review packet, which left out `experiment7_common.py`, `experiment5_policy_compliance.py` and `analyze_post_training_priors.py`; all three are in the repo. Not yet acted on.
+
+## Changes after the whole-research review (27 Dec)
+
+Done from existing data: mechanism and preference claims rewritten as descriptive; control-against-control tests, the joint 98-test Holm family, the OLMo placebo reversal, list residuals under the bare prohibition, neutral-only length bins and a looser template rule added to `analyze_exp8_v2.py` (`sensitivity` block of `summary.json`) and quoted in the paper; June 2026 pilot, Study 2 retry policy, the retained provider-error row and known detector errors disclosed; "placeholder clause alone" renamed. The new numbers match the reviewer's independent recomputation. Content now ends on page 8 (13 pages in all).
+
+Still open, needs new data or labels: human annotation of the 300 items; a single-pass rerun of the controls with separate clauses; re-analysis of the preference mixes (needs the parquet files: prompts that asked for formatting, same-model pairs, penalty sensitivity).
+Still open, no new data: detector rules themselves are unchanged (errors are disclosed, not fixed); stale tests `tests/test_exp8_analysis.py` and `tests/test_score_annotation.py`.
