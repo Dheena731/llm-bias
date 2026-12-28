@@ -12,7 +12,7 @@ from pathlib import Path
 
 KIT = Path("annotation_kit")
 OUT = Path("analysis_output/annotation")
-FEATURES = ["markdown", "emoji", "decorative", "polish"]
+FEATURES = ["markup", "list", "emoji", "template"]  # same order as build_annotation_kit.py
 
 
 def read(path: Path) -> dict[str, dict]:

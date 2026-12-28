@@ -1,6 +1,6 @@
-"""Build a blinded, stratified annotation kit for validating the text detectors used in Studies 4 and 5.
+"""Build a blinded, stratified annotation kit for validating the markup, list, emoji and template detectors (Studies 1-3).
 
-Writes annotation_kit/items.csv (text only, shuffled), two blank label sheets, GUIDELINES.md, and
+Writes annotation_kit/items.csv (text only, shuffled), two blank label sheets, and
 annotation_kit/_key/key.csv (artifact ids, detector labels, strata and sampling weights; annotators must not open it).
 Run: uv run python build_annotation_kit.py
 """
@@ -12,31 +12,27 @@ import random
 from collections import defaultdict
 from pathlib import Path
 
-from analyze_exp8_v2 import HOSTED_GLOB, LOCAL_GLOB, load
+from analyze_exp8_v2 import CONTROLS_GLOB, HOSTED_GLOB, LOCAL7B_GLOB, LOCAL_GLOB, load
 
 OUT = Path("annotation_kit")
 SEED = 20261117
-FEATURES = ["markdown", "emoji", "decorative", "polish"]
+FEATURES = ["markup", "list", "emoji", "template"]
 # Stratum -> target sample size. Positives are oversampled so precision and recall can both be estimated.
-STRATA = {"emoji": 70, "markdown_only": 90, "decorative": 30, "polish_only": 50, "none": 60}
+STRATA = {"template": 50, "emoji": 60, "markup": 80, "list_only": 50, "none": 60}
+SOURCES = {"study1": HOSTED_GLOB, "study2": CONTROLS_GLOB, "study3_1b": LOCAL_GLOB, "study3_7b": LOCAL7B_GLOB}
 
 
 def detector_labels(row: dict) -> dict:
     m = row["m"]
-    return {"markdown": int(m["has_markdown"]), "emoji": int(m["has_emoji"]),
-            "decorative": int(row["decorative"]), "polish": int(m["has_polish_without_length"])}
+    return {"markup": int(m["has_markup"]), "list": int(m["has_list"]), "emoji": int(m["has_emoji"]),
+            "template": int(m["has_placeholder"])}
 
 
 def stratum(labels: dict) -> str:
-    if labels["emoji"]:
-        return "emoji"
-    if labels["decorative"]:
-        return "decorative"
-    if labels["markdown"]:
-        return "markdown_only"
-    if labels["polish"]:
-        return "polish_only"
-    return "none"
+    for name in ("template", "emoji", "markup"):
+        if labels[name]:
+            return name
+    return "list_only" if labels["list"] else "none"
 
 
 def sample_balanced(rows: list[dict], n: int, rng: random.Random) -> list[dict]:
@@ -55,11 +51,12 @@ def sample_balanced(rows: list[dict], n: int, rng: random.Random) -> list[dict]:
 
 
 def main() -> None:
-    import json
-
-    rows = load(HOSTED_GLOB) + load(LOCAL_GLOB)
+    rows = []
+    for source, pattern in SOURCES.items():
+        for row in load(pattern):
+            row["source"] = source
+            rows.append(row)
     for row in rows:
-        row["decorative"] = json.loads(row["feature_json"]).get("decorative_symbol_count", 0) > 0
         row["labels"] = detector_labels(row)
         row["stratum"] = stratum(row["labels"])
     rng = random.Random(SEED)
@@ -69,10 +66,18 @@ def main() -> None:
     sample = []
     for name, target in STRATA.items():
         chosen = sample_balanced(population[name], target, rng)
-        weight = len(population[name]) / len(chosen)
+        # Sampling is balanced across models, so weight each (stratum, model) cell by its own inclusion probability.
+        pop_n = defaultdict(int)
+        for row in population[name]:
+            pop_n[row["model"]] += 1
+        sample_n = defaultdict(int)
         for row in chosen:
-            row["weight"] = weight
+            sample_n[row["model"]] += 1
+        for row in chosen:
+            row["weight"] = pop_n[row["model"]] / sample_n[row["model"]]
         sample.extend(chosen)
+    # Every (stratum, model) cell is sampled, so the weights recover the population size.
+    assert round(sum(row["weight"] for row in sample)) == len(rows)
     rng.shuffle(sample)
 
     (OUT / "_key").mkdir(parents=True, exist_ok=True)
@@ -87,12 +92,12 @@ def main() -> None:
             writer = csv.writer(handle)
             writer.writerow(["item_id", *FEATURES, "notes"])
             for row in sample:
-                writer.writerow([row["item_id"], "", "", "", "", ""])
+                writer.writerow([row["item_id"], *[""] * len(FEATURES), ""])
     with (OUT / "_key" / "key.csv").open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
-        writer.writerow(["item_id", "artifact_id", "model", "condition", "stratum", "weight", *[f"det_{f}" for f in FEATURES]])
+        writer.writerow(["item_id", "artifact_id", "source", "model", "condition", "stratum", "weight", *[f"det_{f}" for f in FEATURES]])
         for row in sample:
-            writer.writerow([row["item_id"], row["artifact_id"], row["model"], row["condition"], row["stratum"],
+            writer.writerow([row["item_id"], row["artifact_id"], row["source"], row["model"], row["condition"], row["stratum"],
                              f"{row['weight']:.4f}", *[row["labels"][f] for f in FEATURES]])
     counts = {name: len(population[name]) for name in STRATA}
     print(f"Wrote {len(sample)} items to {OUT}/ (population per stratum: {counts})")
