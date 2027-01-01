@@ -8,7 +8,9 @@ Run: uv run python build_annotation_kit.py
 from __future__ import annotations
 
 import csv
+import json
 import random
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -87,6 +89,13 @@ def main() -> None:
         for index, row in enumerate(sample, start=1):
             row["item_id"] = f"item_{index:03d}"
             writer.writerow([row["item_id"], Path(row["raw_output_path"]).read_text(encoding="utf-8")])
+    # Embed the same items in label.html so it works offline from any folder; \u003c keeps "</script>" in outputs inert.
+    items = json.dumps([{"id": row["item_id"], "text": Path(row["raw_output_path"]).read_text(encoding="utf-8")}
+                        for row in sample], ensure_ascii=False).replace("<", "\\u003c")
+    page, found = re.subn(r'(<script id="items" type="application/json">).*?(</script>)', lambda m: m[1] + items + m[2],
+                          (OUT / "label.html").read_text(encoding="utf-8"), count=1, flags=re.S)
+    assert found == 1, "label.html is missing its items script element"
+    (OUT / "label.html").write_text(page, encoding="utf-8")
     for annotator in ("A", "B"):
         with (OUT / f"labels_annotator_{annotator}.csv").open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)

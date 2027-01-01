@@ -5,7 +5,9 @@ detectors identify these features. They feed the precision, recall and agreement
 
 ## Files
 
-- `items.csv`: one output per row (`item_id`, `text`). Open it in a spreadsheet or text editor and read the raw text exactly as written.
+- `label.html`: the easiest way to label. Open it in a browser (it works offline), choose A or B, and label one item at
+  a time with the keyboard. When you finish, click **Download labels CSV** and save the file over your sheet below.
+- `items.csv`: the same outputs, one per row (`item_id`, `text`), if you prefer a spreadsheet or text editor.
 - `labels_annotator_A.csv` / `labels_annotator_B.csv`: fill in **your** sheet only, 0 or 1 per feature. The `notes` column is optional.
 - `_key/`: **do not open.** It contains the detector outputs and the model names. Seeing them would bias your labels.
 
