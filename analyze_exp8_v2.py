@@ -25,7 +25,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from presentation_features import markdown_kinds, strip_wrappers
+from presentation_features import markdown_kinds, strip_wrappers, write_table
 
 OUT = Path("analysis_output/exp8_v2")
 HOSTED_GLOB = "experiment_data/exp8_v2_presentation_priors_*.csv"
@@ -342,8 +342,6 @@ def stage_figure(families: dict[str, dict]) -> None:
 
 
 def main() -> None:
-    from analyze_tist_revision import write_table
-
     OUT.mkdir(parents=True, exist_ok=True)
     hosted, controls, local, local7b = load(HOSTED_GLOB), load(CONTROLS_GLOB), load(LOCAL_GLOB), load(LOCAL7B_GLOB)
     # Extra 1B repeats (runs 2-3) enter only once every stage has them, so stages stay comparable.

@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 
 from analyze_results import parse_exp4_active_constraints
 from experiment_runner import EMOJI_PATTERN, hex_to_hsl
+from presentation_features import write_table
 
 OUT = Path("analysis_output/tist_revision")
 EXP1 = "experiment_data/exp1_emoji_persistence_20260227_111102.csv"
@@ -94,17 +95,6 @@ def write_csv(path: Path, data: list[dict]) -> None:
         writer = csv.DictWriter(handle, fieldnames=list(data[0]))
         writer.writeheader()
         writer.writerows(data)
-
-
-def write_table(path: Path, caption: str, label: str, header: list[str], body: list[list[str]], align: str,
-                size: str = "") -> None:
-    lines = [
-        r"\begin{table}[t]", r"\centering", size, rf"\caption{{{caption}}}", rf"\label{{{label}}}",
-        rf"\begin{{tabular}}{{{align}}}", r"\toprule", " & ".join(header) + r" \\", r"\midrule",
-        *[" & ".join(cells) + r" \\" for cells in body],
-        r"\bottomrule", r"\end{tabular}", r"\end{table}",
-    ]
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def study1(summary: dict) -> None:

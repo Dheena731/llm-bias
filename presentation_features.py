@@ -7,6 +7,7 @@ plain-text structure, while headings, emphasis, code, links and tables are marku
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
 MARKUP_PATTERNS = {
     "heading": re.compile(r"^\s{0,3}#{1,6}\s+\S", re.MULTILINE),
@@ -62,3 +63,14 @@ if __name__ == "__main__":
     assert strip_wrappers(wrapped) == "The library opens at 9.", strip_wrappers(wrapped)
     assert strip_wrappers("Here is the plan for Monday and the full schedule that follows below today") != ""
     print("ok")
+
+
+def write_table(path: Path, caption: str, label: str, header: list[str], body: list[list[str]], align: str,
+                size: str = "") -> None:
+    lines = [
+        r"\begin{table}[t]", r"\centering", size, rf"\caption{{{caption}}}", rf"\label{{{label}}}",
+        rf"\begin{{tabular}}{{{align}}}", r"\toprule", " & ".join(header) + r" \\", r"\midrule",
+        *[" & ".join(cells) + r" \\" for cells in body],
+        r"\bottomrule", r"\end{tabular}", r"\end{table}",
+    ]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")

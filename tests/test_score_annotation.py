@@ -17,13 +17,14 @@ class ScoreAnnotationTests(unittest.TestCase):
         self.assertEqual(weighted["precision"], 1.0)
 
     def test_score_skips_unlabeled_items(self):
-        key = {"i1": {"det_markdown": "1", "weight": "1", **{f"det_{f}": "0" for f in ("emoji", "decorative", "polish")}},
-               "i2": {"det_markdown": "0", "weight": "1", **{f"det_{f}": "0" for f in ("emoji", "decorative", "polish")}}}
-        sheet = {"i1": {"markdown": "1", "emoji": "0", "decorative": "0", "polish": "0"},
-                 "i2": {"markdown": "", "emoji": "0", "decorative": "0", "polish": "0"}}
-        markdown = next(r for r in score(key, {"A": sheet}) if r["feature"] == "markdown")
-        self.assertEqual(markdown["items_labeled"], 1)
-        self.assertEqual(markdown["precision"], 1.0)
+        others = ("list", "emoji", "template")
+        key = {"i1": {"det_markup": "1", "weight": "1", **{f"det_{f}": "0" for f in others}},
+               "i2": {"det_markup": "0", "weight": "1", **{f"det_{f}": "0" for f in others}}}
+        sheet = {"i1": {"markup": "1", **{f: "0" for f in others}},
+                 "i2": {"markup": "", **{f: "0" for f in others}}}
+        markup = next(r for r in score(key, {"A": sheet}) if r["feature"] == "markup")
+        self.assertEqual(markup["items_labeled"], 1)
+        self.assertEqual(markup["precision"], 1.0)
 
 
 if __name__ == "__main__":

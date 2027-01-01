@@ -55,24 +55,15 @@ Not re-derived:
 - The preference-mix numbers (Study 3, Table 5, appendix tables). The parquet files are not on this machine, so they were checked against the committed summaries only.
 - "4-bit (affine, group size 64)": the code passes only `q_bits`; the rest are MLX defaults.
 
-## Responsible NLP checklist: draft answers
+## Responsible NLP checklist
 
-| Item | Answer | Where / justification |
-|---|---|---|
-| A1 Limitations | Yes | Limitations |
-| A2 Risks | Yes | Ethics Statement (Risks) |
-| B1 Cite creators of artifacts | Yes | Sections 2, 3 and 6 (OLMo 2, Tulu 3, hosted models named in Table 1) |
-| B2 Licence or terms | Yes | Ethics Statement (Artifacts and terms of use). Licences read from Hugging Face on 26 Dec 2026: checkpoints Apache 2.0, preference mixes ODC-BY 1.0 with partly non-commercial subsets. The licence of the authors' own artifact is not stated: authors to choose one |
-| B3 Use consistent with intended use | Yes | Ethics Statement (Artifacts and terms of use) |
-| B4 Personal information check | Yes | Ethics Statement (Artifacts and terms of use): says no check was made on the public mixes and only aggregate counts are reported |
-| B5 Documentation of artifacts | Yes | Section 3 and Table 1; the artifact contains prompts, outputs and scripts |
-| B6 Statistics | Yes | Table 1 (outputs per collection), Section 3 |
-| C1 Parameters and compute budget | Yes | Appendix C. Hours come from output timestamps (about 14 h at 1B, 5 h at 7B); authors to confirm the machine |
-| C2 Experimental setup | Yes | Section 3 (temperature, token budgets, repeats); no hyperparameter search was run |
-| C3 Descriptive statistics | Yes | Section 3 (Inference), Tables 2-5: intervals, exact tests, Holm correction |
-| C4 Packages | Yes | Appendix C. The MLX and PyArrow versions were not recorded and the paper says so; add them if known |
-| D1-D5 Human annotators or participants | N/A | None used. The annotation set in the artifact has not been labelled |
-| E1 AI assistants | Yes | Acknowledgments |
+Answers for the OpenReview form, updated 1 Jan 2027 against the current source: `acl2027_responsible_nlp_checklist.md`.
+
+## Supplementary material
+
+`uv run python prepare_acl_supplement.py [git ref]` exports code and data from a commit (default HEAD) into
+`artifact/acl2027_supplement/` and writes `artifact/acl2027_supplement_software.zip` and `..._data.zip`, the two
+ARR upload fields. It refuses to archive if the anonymity or secret scan finds anything.
 
 ## What the authors must do themselves
 
